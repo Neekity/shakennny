@@ -1,0 +1,67 @@
+sources:
+  hackernews:
+    enabled: true
+    max_items: 30
+    min_score: 50
+
+  reddit:
+    enabled: true
+    subreddits:
+      - programming
+      - technology
+      - python
+      - javascript
+    min_upvotes: 100
+    max_items_per_sub: 20
+
+  devto:
+    enabled: true
+    tags:
+      - python
+      - javascript
+      - webdev
+      - ai
+      - machinelearning
+    max_items: 30
+
+  rss:
+    enabled: true
+    feeds:
+      - url: https://martinfowler.com/feed.atom
+        name: Martin Fowler
+      - url: https://blog.golang.org/feed.atom
+        name: Go Blog
+
+scoring:
+  model: claude-3-5-sonnet-20241022
+  batch_size: 10
+  min_score: 70
+  cache_days: 7
+  criteria:
+    quality:
+      weight: 25
+      description: Originality, depth, accuracy
+    relevance:
+      weight: 25
+      description: Tech audience fit
+    educational:
+      weight: 25
+      description: Learning value
+    practical:
+      weight: 25
+      description: Applicability
+
+publishing:
+  top_n: 8
+  max_per_source: 3
+  min_diversity_score: 0.3
+  thread_intro: "🚀 Daily Tech Digest - Top articles curated by AI"
+
+deduplication:
+  title_similarity_threshold: 0.85
+  url_match: true
+  content_hash: true
+
+logging:
+  level: INFO
+  format: "<green>{time:YYYY-MM-DD HH:mm:ss}</green> | <level>{level: <8}</level> | <cyan>{name}</cyan>:<cyan>{function}</cyan> - <level>{message}</level>"

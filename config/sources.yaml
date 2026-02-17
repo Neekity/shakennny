@@ -1,0 +1,72 @@
+sources:
+  - name: hackernews
+    type: api
+    enabled: true
+    config:
+      api_url: https://hacker-news.firebaseio.com/v0
+      endpoints:
+        top: topstories.json
+        best: beststories.json
+        item: item/{id}.json
+      max_items: 30
+      min_score: 50
+
+  - name: reddit_programming
+    type: reddit
+    enabled: true
+    config:
+      subreddit: programming
+      sort: hot
+      time_filter: day
+      min_upvotes: 100
+      max_items: 20
+
+  - name: reddit_technology
+    type: reddit
+    enabled: true
+    config:
+      subreddit: technology
+      sort: hot
+      time_filter: day
+      min_upvotes: 100
+      max_items: 20
+
+  - name: reddit_python
+    type: reddit
+    enabled: true
+    config:
+      subreddit: python
+      sort: hot
+      time_filter: day
+      min_upvotes: 50
+      max_items: 15
+
+  - name: devto
+    type: api
+    enabled: true
+    config:
+      api_url: https://dev.to/api
+      endpoints:
+        articles: articles
+      tags:
+        - python
+        - javascript
+        - webdev
+        - ai
+        - machinelearning
+      max_items: 30
+      min_reactions: 20
+
+  - name: martin_fowler
+    type: rss
+    enabled: true
+    config:
+      feed_url: https://martinfowler.com/feed.atom
+      max_items: 5
+
+  - name: golang_blog
+    type: rss
+    enabled: true
+    config:
+      feed_url: https://blog.golang.org/feed.atom
+      max_items: 5

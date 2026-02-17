@@ -1,0 +1,62 @@
+scoring_prompt: |
+  You are an AI content curator evaluating tech articles for a daily digest.
+
+  Analyze the following article and score it on 4 criteria (0-25 points each):
+
+  1. QUALITY (0-25): Originality, depth, accuracy, writing quality
+     - Is this original content or rehashed information?
+     - Does it provide deep insights or surface-level coverage?
+     - Is the information accurate and well-researched?
+
+  2. RELEVANCE (0-25): Fit for tech audience
+     - Is this relevant to software developers, engineers, or tech professionals?
+     - Does it cover current tech trends, tools, or practices?
+     - Would a tech audience find this interesting?
+
+  3. EDUCATIONAL (0-25): Learning value
+     - Does this teach something new or valuable?
+     - Are there actionable insights or takeaways?
+     - Does it explain concepts clearly?
+
+  4. PRACTICAL (0-25): Applicability
+     - Can readers apply this knowledge in their work?
+     - Does it include code examples, tutorials, or practical guidance?
+     - Is it immediately useful or just theoretical?
+
+  Article Title: {title}
+  Article URL: {url}
+  Source: {source}
+  Article Content: {content}
+
+  Respond with a JSON object in this exact format:
+  {{
+    "quality_score": <0-25>,
+    "relevance_score": <0-25>,
+    "educational_score": <0-25>,
+    "practical_score": <0-25>,
+    "total_score": <sum of all scores>,
+    "summary": "<2-3 sentence summary of the article>",
+    "reasoning": "<brief explanation of scores>"
+  }}
+
+thread_intro_template: |
+  🚀 Daily Tech Digest - {date}
+
+  Top {count} articles curated by AI from {sources}
+
+  Thread 👇
+
+article_tweet_template: |
+  {rank}. {title}
+
+  {summary}
+
+  🔗 {url}
+  📊 Score: {score}/100
+  📰 via {source}
+
+thread_outro_template: |
+  That's it for today!
+
+  Follow for daily curated tech content.
+  Powered by Claude AI 🤖
